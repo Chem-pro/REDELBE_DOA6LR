@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<EternityPatchFile name="Misc" >
+
+	<Patch name="SurvivalStagePatch" type="notify" search_start="0x37F0548" enabled="IsSurvivalPatchNeeded()" comment="DOA6LR verified" >
+		<Instruction code="C7 45 E4 B2 11 A5 17" comment="mov dword ptr [rbp-1Ch], 17A511B2h" />
+
+		<Notify value="OnSurvivalStageLocated" inst_index="0" inst_offset="3" />
+	</Patch>
+
+	<Patch name="RandomMusicPatch" type="hook" search_start="0x3989996" enabled="Random:enable_random_music" comment="DOA6LR verified" >
+		<Instruction code="BA 7B 74 ED AE" comment="mov edx, 0AEED747Bh" />
+		<Instruction code="E8 XXXXXXXX" comment="call XXXXXXXX" />
+		<Instruction code="85 C0" comment="test eax, eax" />
+		<Instruction code="78 0B" comment="js +0B" />
+		<Instruction code="8B CB" comment="mov ecx, ebx" />
+		<Instruction code="E8 XXXXXXXX" comment="call XXXXXXXX" />
+
+		<Hook type="call" inst_index="5" value="validate_character_track_patched" setup="SetupRandomMusic" />
+	</Patch>
+
+	<Patch name="RandomMusicPatch2" type="hook" search_start="0x3989931" enabled="Random:enable_random_music" comment="DOA6LR verified 0x398993a -> 0x37ea950" >
+		<Instruction code="83 F8 64" comment="cmp eax, 64h" />
+		<Instruction code="0F 84 XXXXXXXX" comment="jz XXXXXXXX" />
+		<Instruction code="E8 XXXXXXXX" comment="call get_character_bgm_table" />
+		<Instruction code="8B D3" comment="mov edx, ebx" />
+		<Instruction code="48 8B C8" comment="mov rcx, rax" />
+
+		<Hook type="call" inst_index="2" value="get_character_bgm_table_patched" setup="SetupGCBT" />
+	</Patch>
+
+	<Patch name="RandomMusicPatch3" type="nop" search_start="0x398998F" enabled="Random:enable_random_music" comment="DOA6LR verified 0x39899a2" >
+		<Instruction code="48 83 C1 78" comment="add rcx, 78h" />
+		<Instruction code="44 8B C3" comment="mov r8d, ebx" />
+		<Instruction code="BA 7B 74 ED AE" comment="mov edx, 0AEED747Bh" />
+		<Instruction code="E8 XXXXXXXX" comment="call XXXXXXXX" />
+		<Instruction code="85 C0" comment="test eax, eax" />
+		<Instruction code="78 0B" comment="js +0xB" />
+
+		<Nop inst_index="5" size="2" />
+	</Patch>
+
+	<Patch name="DisableSplashScreen" type="write" search_start="0x36FDE70" enabled="Misc:disable_splash" comment="DOA6LR verified" >
+		<Instruction code="8B 57 7C" comment="mov edx, [rdi+7Ch]" />
+		<Instruction code="48 8B 4F 70" comment="mov rcx, [rdi+70h]" />
+		<Instruction code="FF 15 XXXXXXXX" comment="call ShowWindow" />
+		<Instruction code="48 8D 9F 18 01 00 00" comment="lea rbx, [rdi+118h]" />
+
+		<Write value="48 31 D2" />
+	</Patch>
+
+	<Patch name="HookRelatedFace" type="hook" search_start="0x2316D30" comment="DOA6LR verified 0x37cee90" >
+		<Instruction code="8B CF" comment="mov ecx, edi" />
+		<Instruction code="E8 XXXXXXXX" comment="call get_related_face" />
+		<Instruction code="44 8B C3" comment="mov r8d, ebx" />
+		<Instruction code="8B D0" comment="mov edx, eax" />
+		<Instruction code="8B CF" comment="mov ecx, edi" />
+		<Instruction code="E8 XXXXXXXX" comment="call get_related_hair" />
+		<Instruction code="44 8B E0" comment="mov r12d, eax" />
+
+		<Hook type="resolve_target" inst_index="1" value="get_related_face_patched" setup="SetupDefaults" />
+	</Patch>
+
+	<Patch name="HookRelatedHair" type="hook" search_start="0x2316D30" comment="DOA6LR verified 0x37ced70" >
+		<Instruction code="8B CF" comment="mov ecx, edi" />
+		<Instruction code="E8 XXXXXXXX" comment="call get_related_face" />
+		<Instruction code="44 8B C3" comment="mov r8d, ebx" />
+		<Instruction code="8B D0" comment="mov edx, eax" />
+		<Instruction code="8B CF" comment="mov ecx, edi" />
+		<Instruction code="E8 XXXXXXXX" comment="call get_related_hair" />
+		<Instruction code="44 8B E0" comment="mov r12d, eax" />
+
+		<Hook type="resolve_target" inst_index="5" value="get_related_hair_patched" setup="SetupGRH" />
+	</Patch>
+
+</EternityPatchFile>

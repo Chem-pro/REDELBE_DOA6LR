@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<EternityPatchFile name="Debug" >
+
+	<Patch name="HookC++Exception" enabled="Debug:enable_cpp_exception_hook" type="hook" search_start="0x22ED440" comment="DOA6LR verified _Xout_of_range 0x35F5DA0" >
+		<Instruction code="48 83 EC 28" comment="sub rsp, 28h" />
+		<Instruction code="48 8D 0D XXXXXXXX" comment="lea rcx, jmc" />
+		<Instruction code="E8 XXXXXXXX" comment="call __CheckForDebuggerJustMyCode" />
+		<Instruction code="48 8D 0D XXXXXXXX" comment="lea rcx, 'invalid vector<T> subscript'" />
+		<Instruction code="E8 XXXXXXXX CC" comment="call exception" />
+
+		<Hook type="resolve_target" inst_index="4" value="CPPExceptionPatched" setup="SetupCppExceptionHook" />
+	</Patch>
+
+</EternityPatchFile>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<EternityPatchFile name="UI" >
+
+	<Patch name="LocateLO2" type="notify" search_start="0x1F88398" enabled="UI:enable_hide_battle_hud" comment="DOA6LR verified" >
+		<Instruction code="BA 0E D9 AF 93" comment="mov edx, 93AFD90Eh" />
+		<Instruction code="48 8B 0D XXXXXXXX" comment="mov rcx, g_layout_obj" />
+		<Instruction code="E8 XXXXXXXX" comment="call layout_show_layout" />
+
+		<Notify value="OnLOLocated2" inst_index="1" inst_offset="3" />
+	</Patch>
+
+	<Patch name="PatchLSL" type="hook" search_start="0x1F88398" enabled="UI:enable_hide_battle_hud" comment="DOA6LR verified 0x21d2580" >
+		<Instruction code="BA 0E D9 AF 93" comment="mov edx, 93AFD90Eh" />
+		<Instruction code="48 8B 0D XXXXXXXX" comment="mov rcx, g_layout_obj" />
+		<Instruction code="E8 XXXXXXXX" comment="call layout_show_layout" />
+
+		<Hook type="resolve_target" inst_index="2" value="layout_show_layout_patched" setup="SetupLSL" />
+	</Patch>
+
+	<Patch name="PatchLHL" type="hook" search_start="0x1F7B98C" enabled="UI:enable_hide_battle_hud" comment="DOA6LR verified 0x21d28b0" >
+		<Instruction code="BA DF D7 52 E4" comment="mov edx, E452D7DFh" />
+		<Instruction code="48 8B 0D XXXXXXXX" comment="mov rcx, g_layout_obj" />
+		<Instruction code="E8 XXXXXXXX" comment="call layout_hide_layout" />
+		<Instruction code="41 88 9D 0A 37 03 00" comment="mov [r13+3370Ah], bl" />
+
+		<Hook type="resolve_target" inst_index="2" value="layout_hide_layout_patched" setup="SetupLHL" />
+	</Patch>
+
+</EternityPatchFile>

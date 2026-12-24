@@ -1,0 +1,11 @@
+* text=auto
+*.cpp text
+*.c text
+*.h text
+*.hpp text
+*.def text
+*.xml text
+*.py text
+*.md text
+*.bat text eol=crlf
+Makefile text eol=lf

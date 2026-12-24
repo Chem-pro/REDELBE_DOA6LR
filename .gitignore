@@ -1,0 +1,25 @@
+# Build artifacts
+build/
+*.o
+*.d
+*.obj
+*.dll
+*.exe
+*.lib
+*.pdb
+*.log
+*.bak
+*.user
+
+# Python
+__pycache__/
+*.pyc
+
+# Local / IDE
+.vs/
+.vscode/
+.clangd
+compile_commands.json
+
+# Runtime / user config
+redelbe_log*.txt
